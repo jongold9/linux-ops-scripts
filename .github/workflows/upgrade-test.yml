@@ -1,0 +1,22 @@
+name: Upgrade test
+
+# Slow and dependent on the Ubuntu archive, so it does not block every push.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/release-upgrade.sh
+      - tests/full-upgrade.sh
+      - tests/Dockerfile
+
+permissions:
+  contents: read
+
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Upgrade 22.04 to 24.04 with an SSH probe running
+        run: make upgrade-test
